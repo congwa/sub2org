@@ -6,15 +6,19 @@
 
 **📖 使用文档（部署/接 worker/调 API/运维/排查）：[`docs/USAGE.md`](docs/USAGE.md)**
 
-## 当前线上拓扑
+## 个人主页
 
-本仓库 `website/` 的 `sub2.org` release 运行在 SFO `108.62.160.202`，由
-`sub2org-website.service` 监听 `127.0.0.1:19440`。公网请求先到 aiyunus OpenResty，
-再经 WireGuard 转发到 SFO `10.88.0.1:18080`。aiyunus 不保存 website release、源码、
-Node 运行时或业务数据。aiyunus 是 SFO 当前唯一公网线路网关和唯一 WireGuard peer，
-没有暖备或自动切换；已释放的 DMIT 线路机不得作为部署目标。机器事实以
-[`vps/ops/sfo`](/Users/wang/code/xiaoji/vps/ops/sfo/README.md) 和
-[`vps/ops/aiyunus`](/Users/wang/code/xiaoji/vps/ops/aiyunus/README.md) 为准。
+[Cong Wa 个人主页](https://cong.sub2.org/) 由 `portal/` 提供。顶部「知识库」链接前往
+[SUB2](https://sub2.org/)，该站由 [Front-end-Basics-Notes](https://github.com/congwa/Front-end-Basics-Notes)
+独立发布。`www.sub2.org` 也归知识库管理。
+
+Cloudflare 将个人主页请求转给 SFO 的 Nginx。部署时将 `portal/` 中的文件复制到
+`/opt/congwa-portal/releases/<版本>/`，确认首页和图标齐全后，原子替换
+`/opt/congwa-portal/current` 软链接。回滚时将软链接指回上一版本。
+
+单域名配置见 [cong.sub2.org.conf](deploy/portal/cong.sub2.org.conf)。启用前确认
+`/etc/letsencrypt/live/sub2-sites/` 的证书覆盖 `cong.sub2.org`。用 `nginx -t`
+检查配置，再平滑重载。验证 HTTP 跳转、HTTPS 首页、语言切换、知识库链接和项目列表。
 
 ## 总体架构
 
